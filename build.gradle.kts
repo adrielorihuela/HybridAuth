@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "ua.nanit"
-version = "1.13.0"
+version = "1.14.0"
 
 repositories {
     mavenCentral()
@@ -35,9 +35,16 @@ dependencies {
 
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
+
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 tasks {
+    test {
+        useJUnitPlatform()
+    }
+
     compileJava {
         options.encoding = "UTF-8"
     }
