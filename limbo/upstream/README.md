@@ -3,7 +3,7 @@
 This is a lightweight Minecraft limbo server, written in Java with Netty.
 The main goal of this project is maximum simplicity with a minimum number of sent and processed packets.
 The limbo is empty; there is no ability to set a schematic building since this is not necessary.
-You can send useful information via chat or boss bar.
+You can send useful information via chat, boss bar, or an optional action bar message on join.
 
 The server is fully clear. It is only able to keep a lot of players while the main server is down.
 
@@ -40,6 +40,7 @@ Symbol `X` means all minor versions.
 - [x] 1.21.X &nbsp; *(incl. 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11)*
 - [x] 26.1.X
 - [x] 26.2
+- [x] 26.3
 
 The server **doesn't** support snapshots.
 
@@ -65,6 +66,21 @@ The installation process is simple.
    `java -jar NanoLimbo.jar`
 4. The server will create `settings.yml` file, which is the server configuration. 
 5. Configure it as you want and restart the server.
+
+#### Docker
+
+Run the release image with persistent settings and logs:
+
+```sh
+docker run -d --name nanolimbo \
+  -p 127.0.0.1:65535:65535/tcp \
+  -v nanolimbo_data:/data \
+  ghcr.io/nan1t/nanolimbo:latest
+```
+
+A host directory mounted as `/data` must be writable by UID 10001 (`chown -R 10001:10001 ./data`), or run the container with `--user` set to the directory owner.
+An imported `settings.yml` must not bind to `localhost`; set `bind.ip` to `""` to listen on all container interfaces.
+Forwarding secrets can be mounted read-only and referenced with the existing `@file` syntax, for example `secret: '@/run/secrets/forwarding'`.
 
 ### Player info forwarding
 
