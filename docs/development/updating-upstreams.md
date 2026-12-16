@@ -257,6 +257,7 @@ Done three times so far, and every time the conflict was the same *shape* in a d
 | `00759e52` → `4772ca30`, five commits | `gradle/libs.versions.toml`, two hunks | Upstream's version bumps against the fork's added dependencies |
 | → `db0a17ee`, four commits (Velocity 4.1.1) | `gradle.properties` | Upstream setting `version` against the fork's `forkName`/`forkVersion` block below it |
 | → `84bd8cc`, twenty-four commits (Velocity 4.2.0, Minecraft 26.3) | `gradle.properties`, `libs.versions.toml`, `default-velocity.toml`, the migration list, `RespawnPacket` | The same shape, plus upstream reaching `config-version` 2.9 for real — see below |
+| → `6d9d04d0`, twenty-four commits (Velocity 4.4.1, Minecraft 26.4.1) | `gradle.properties`, `libs.versions.toml`, `gradle.yml`, `CONTRIBUTING.md`, `VelocityServer` | The same shape, plus one thing that did **not** conflict: 26.4 turns encryption on after `hasJoined`, so the HTTP 204 path has to go through `startAuthSession` too |
 
 They all resolve the same way: **keep both sides**. `version` is upstream's to set and the fork follows
 it; `forkName` and `forkVersion` are ours and upstream knows nothing about them. Expect that shape

@@ -84,6 +84,7 @@ import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.EventLoopGroup;
+import io.papermc.pearl.console.log4j.ConsoleShutdown;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.InetAddress;
@@ -611,7 +612,7 @@ public class VelocityServer implements ProxyServer, ForwardingAudience {
       if (!configuration.validate()) {
         logger.error("Your configuration is invalid. HybridAuth will not start up until the errors "
             + "are resolved.");
-        LogManager.shutdown();
+        ConsoleShutdown.shutdown();
         System.exit(1);
       }
 
@@ -619,7 +620,7 @@ public class VelocityServer implements ProxyServer, ForwardingAudience {
     } catch (Exception e) {
       logger.error("Unable to read/load/save your {}. The server will shut down.",
           ConfigurationLocation.FILE_NAME, e);
-      LogManager.shutdown();
+      ConsoleShutdown.shutdown();
       System.exit(1);
     }
   }
@@ -644,7 +645,7 @@ public class VelocityServer implements ProxyServer, ForwardingAudience {
       logger.error("Could not install every plugin listed in [plugins]: {}", e.getMessage());
       logger.error("HybridAuth will not start without them. Remove the plugin from the list "
           + "if you no longer want it, or install its jar in plugins/ yourself.");
-      LogManager.shutdown();
+      ConsoleShutdown.shutdown();
       System.exit(1);
     }
   }
@@ -868,6 +869,7 @@ public class VelocityServer implements ProxyServer, ForwardingAudience {
     }
 
     Runnable shutdownProcess = () -> {
+      console.stopping();
       logger.info("Shutting down the proxy...");
 
       // Stop accepting new connections, but keep DNS available to pre-shutdown handlers.
@@ -927,8 +929,8 @@ public class VelocityServer implements ProxyServer, ForwardingAudience {
         Thread.currentThread().interrupt();
       }
 
-      // Since we manually removed the shutdown hook, we need to handle the shutdown ourselves.
-      LogManager.shutdown();
+      // Log4j's and JLine's own shutdown hooks are disabled; stop logging and restore the terminal.
+      ConsoleShutdown.shutdown();
 
       shutdown = true;
 
